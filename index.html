@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>03 — مركز الأمن السيبراني</title>
+<style>
+:root{--bg:#050807;--tx:#f2f7f4;--mut:#8a9a92;--ln:#1a2420;--g:#3ddc97;--r:#ff6b6b;--y:#ffd166;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.85}
+.w{max-width:920px;margin:auto;padding:0 18px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:rgba(5,8,7,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:54px;gap:10px}
+.brand{font-weight:700}.brand b{color:var(--g)}
+.sc{font-size:.85rem;color:var(--mut)}.sc b{color:var(--g)}
+.hero{padding:56px 0 24px;position:relative;overflow:hidden}
+.hero small{color:var(--g);letter-spacing:.5px}
+.hero h1{font-size:clamp(2.2rem,8vw,4.4rem);line-height:1.15;margin:10px 0}
+.hero p{color:var(--mut);max-width:520px}
+.radar{position:absolute;inset-inline-end:-30px;top:20px;width:210px;height:210px;border-radius:50%;border:1px solid rgba(61,220,151,.35);background:radial-gradient(circle,rgba(61,220,151,.10),transparent 65%)}
+.radar::before,.radar::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(61,220,151,.25);inset:30px}
+.radar::after{inset:62px}
+.radar i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(61,220,151,.55),transparent 28%);animation:sp 3.6s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.radar i{animation:none}}
+@media(max-width:640px){.radar{opacity:.3;width:150px;height:150px}}
+.tk{border:1px solid var(--ln);border-radius:12px;padding:10px 14px;margin:18px 0;font-size:.9rem;color:var(--mut);background:#09100d;max-width:560px}
+.tk b{color:var(--y)}
+.rank{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 6px}
+.rank .bd{border:1px solid var(--g);color:var(--g);border-radius:999px;padding:3px 14px;font-size:.85rem}
+.bar{height:4px;background:var(--ln);border-radius:4px;overflow:hidden;flex:1;min-width:140px}.bar i{display:block;height:100%;width:0;background:var(--g);transition:width .4s}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 0 16px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 54px);background:var(--bg);z-index:8}
+.tabs button{flex:0 0 auto;border:1px solid var(--ln);background:transparent;color:var(--tx);border-radius:999px;padding:8px 18px;font:inherit;font-size:.9rem;cursor:pointer}
+.tabs button.on{background:#fff;color:#000;border-color:#fff}
+.tabs button.d::after{content:" ✓";color:var(--g)}.tabs button.on.d::after{color:#0a7a4c}
+.box{border:1px solid var(--ln);background:#09100d;border-radius:20px;padding:20px;margin-bottom:16px}
+h2{margin:0 0 6px;font-size:1.5rem}
+h3{margin:0 0 4px;font-size:1.05rem;color:var(--g)}
+.mut{color:var(--mut)}
+.step{display:inline-block;font-size:.78rem;color:#000;background:var(--g);border-radius:999px;padding:1px 12px;margin-bottom:8px}
+.info{padding:12px 0;border-top:1px solid var(--ln)}.info:first-of-type{border-top:0}.info p{margin:0;color:#cdd8d2}
+.cta{border:0;background:#fff;color:#000;border-radius:999px;padding:11px 26px;font:inherit;font-weight:700;cursor:pointer;margin-top:12px}
+input[type=text]{width:100%;direction:ltr;text-align:left;background:#000;border:1px solid var(--ln);color:#fff;border-radius:12px;padding:12px 14px;font:16px ui-monospace,Menlo,Consolas,monospace;margin:12px 0}
+.meter{height:10px;border-radius:9px;background:var(--ln);overflow:hidden}.meter i{display:block;height:100%;width:0;transition:all .3s}
+.chk{list-style:none;padding:0;margin:12px 0;font-size:.92rem}.chk li{color:var(--mut)}.chk li.ok{color:var(--g)}.chk li::before{content:"○ "}.chk li.ok::before{content:"● "}
+.msg{border:1px solid var(--ln);border-radius:14px;padding:14px;margin:12px 0;background:#000}
+.msg q{display:block;margin-bottom:10px}
+.btns{display:flex;gap:10px}
+.btns button{border:1px solid var(--ln);background:transparent;color:#fff;border-radius:999px;padding:8px 20px;font:inherit;cursor:pointer}
+.res{margin-top:10px;font-size:.92rem;display:none}.res.ok{color:var(--g)}.res.no{color:var(--r)}
+.qb{padding:14px 0;border-top:1px solid var(--ln)}.qb:first-of-type{border-top:0}
+.opt{display:block;width:100%;text-align:start;margin:8px 0;padding:12px;border:1px solid var(--ln);border-radius:12px;background:transparent;color:#fff;font:inherit;cursor:pointer}
+.opt.ok{background:var(--g);color:#000;border-color:var(--g)}.opt.no{background:var(--r);color:#000;border-color:var(--r)}
+label.c{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--ln);cursor:pointer}
+label.c:first-of-type{border-top:0}
+label.c input{width:20px;height:20px;accent-color:#3ddc97;margin-top:5px}
+label.c small{display:block;color:var(--mut)}
+.badge{font-size:.8rem;color:var(--y)}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:30px 0}
+</style>
+</head>
+<body>
+<header><div class="w"><span class="brand">03 · <b>مركز الأمن</b></span><span class="sc">نقاطك: <b id="sc">0</b></span></div></header>
+<div class="w">
+<section class="hero"><span class="radar"><i></i></span><small>دورة تدريب تفاعلية</small><h1>احمِ نفسك<br>قبل أن تُستهدف.</h1>
+<p>ست وحدات: اقرأ الشرح أولاً، ثم جرّب التحدي، ثم أجب عن الأسئلة. كل شيء يعمل في متصفحك ولا يُرسل أي بيانات.</p>
+<div class="tk"><b>هل تعلم؟</b> <span id="tk"></span></div>
+<div class="rank"><span class="bd" id="rk">مبتدئ</span><div class="bar"><i id="pb"></i></div></div></section>
+<div class="tabs" id="tabs"></div>
+<div id="v"></div>
+<footer>للتعليم والتوعية فقط · لا تُدخل كلمات مرورك الحقيقية في أي أداة تجريبية</footer>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const F=["أغلب الاختراقات تبدأ برسالة تصيّد وليس بثغرة تقنية.","كلمة مرور من 16 حرفاً عشوائياً أصعب كسراً بمليارات المرات من 8 حروف معقدة.","التحقق بخطوتين يمنع الغالبية العظمى من هجمات سرقة الحسابات الآلية.","برامج الفدية تشفّر ملفاتك وتطلب مالاً. النسخ الاحتياطي هو أفضل علاج.","لا يوجد بنك حقيقي يطلب رمز التحقق منك عبر الهاتف."];
+let fi=0;function tick(){$("tk").textContent=F[fi++%F.length]}tick();setInterval(tick,6000);
+const R=[[0,"مبتدئ"],[60,"حارس"],[130,"خبير"],[200,"قائد أمن"]];
+let pts=0;const got=new Set();const MAX=260;
+function add(k,n){if(got.has(k))return;got.add(k);pts+=n;$("sc").textContent=pts;$("pb").style.width=Math.min(100,pts/MAX*100)+"%";$("rk").textContent=[...R].reverse().find(r=>pts>=r[0])[1];tabsDraw()}
+const common=["123456","password","qwerty","admin","111111","letmein","iloveyou","123456789","welcome","abc123"];
+const M=[
+{t:"كلمات المرور",L:[["الطول يغلب التعقيد","كل حرف إضافي يضاعف صعوبة التخمين. عبارة من 4 كلمات عشوائية أقوى وأسهل حفظاً من P@ssw0rd."],["لا تكرر كلمة المرور","المهاجم يجرّب كلمة مرور مسرّبة من موقع على بقية حساباتك. هذا يسمى حشو بيانات الاعتماد."],["مدير كلمات المرور","يولّد كلمات طويلة فريدة ويحفظها مشفّرة، وتحتاج لتذكّر كلمة رئيسية واحدة فقط."],["تحقق من التسريبات","إن ظهر بريدك في تسريب معروف، غيّر كلمة المرور فوراً في ذلك الموقع وأي موقع تكررها فيه."]],
+ W:"pw",Q:[["أي كلمة مرور أقوى عملياً؟",["P@ssw0rd","أربع كلمات عشوائية مع رقم ورمز","اسم ابنك + سنة الميلاد"],1,"الطول والعشوائية أهم من الاستبدالات المعروفة."],["أين تحفظ كلمات المرور؟",["ورقة على المكتب","مدير كلمات مرور موثوق","ملاحظات الجوال بدون حماية"],1,"المدير يحفظها مشفّرة ويولّد فريدة لكل حساب."],["سُرّبت كلمة مرور حسابك في موقع ما. ماذا تفعل؟",["لا شيء، موقع واحد فقط","أغيّرها فوراً وأي مكان كررتها فيه","أضيف رقماً في آخرها"],1,"التكرار يجعل التسريب الواحد مفتاحاً لحسابات كثيرة."]]},
+{t:"التصيّد",L:[["ما هو؟","رسالة مزيفة تنتحل جهة موثوقة لتخدعك فتدخل بياناتك أو تفتح ملفاً ضاراً."],["علامات الخطر","استعجال وتهديد، نطاق مقلَّد (paypa1)، طلب بيانات حساسة، مرفق غير متوقع، أو مرسل غريب."],["أنواعه","البريد، الرسائل النصية SMS، المكالمات الهاتفية، والتصيّد الموجّه الذي يستهدف شخصاً بعينه ببياناته الحقيقية."],["القاعدة الذهبية","لا تضغط الرابط. افتح الموقع بنفسك من المتصفح أو التطبيق الرسمي."]],
+ W:"ph",Q:[["أول ما تفعله مع رسالة بنك فيها رابط مريب؟",["أضغط لأتأكد","أفتح تطبيق البنك بنفسي أو أتصل بالرقم الرسمي","أرد عليها بسؤال"],1,"التحقق عبر قناة رسمية تعرفها يقطع الخدعة."],["ما التصيّد الموجّه؟",["رسائل جماعية عشوائية","رسالة مصممة لشخص محدد ببيانات عنه","فيروس في الجهاز"],1,"المهاجم يجمع معلومات عنك فتبدو الرسالة حقيقية."]]},
+{t:"حماية الحسابات",L:[["التحقق بخطوتين","كلمة المرور وحدها لا تكفي. تُضاف طبقة ثانية، فلو سُرقت الأولى يبقى الحساب محمياً."],["الأنواع من الأقوى","مفتاح أمان فعلي، ثم تطبيق مصادقة، ثم رسالة SMS (الأضعف لكنها أفضل من لا شيء)."],["رموز الاسترجاع","احفظها خارج الجهاز. بدونها قد تخسر الحساب لو فقدت جوالك."],["راجع نشاط الحساب","افحص الأجهزة المتصلة والتنبيهات، واخرج من أي جهاز لا تعرفه."]],
+ W:"ac",Q:[["وصلك اتصال من البنك يطلب رمز التحقق. ماذا تفعل؟",["أعطيه الرمز","أغلق وأتصل بالرقم الرسمي","أرسل رقم بطاقتي"],1,"البنك الحقيقي لا يطلب الرمز أبداً."],["أقوى أنواع التحقق بخطوتين؟",["SMS","مفتاح أمان أو تطبيق مصادقة","سؤال سري"],1,"SMS قابل للاعتراض أو لتبديل الشريحة."]]},
+{t:"الشبكات",L:[["الواي فاي العام","أي شخص على نفس الشبكة قد يحاول التنصت أو إنشاء شبكة مزيفة باسم قريب من اسم المقهى."],["HTTPS والقفل","يشفّر الاتصال بينك وبين الموقع، لكنه لا يضمن أن الموقع نفسه صادق. تحقق من الاسم أيضاً."],["VPN","يشفّر اتصالك بين جهازك وخادم الـVPN، ويفيد على الشبكات العامة، لكنه لا يحميك من التصيّد."],["راوتر المنزل","غيّر كلمة مرور الإدارة الافتراضية، وفعّل تشفير WPA2 أو WPA3، وحدّث البرنامج الثابت."]],
+ Q:[["تتصل بشبكة مقهى عامة. الأفضل؟",["أدخل بياناتي البنكية بسرعة","أتجنب الحساسة أو أستخدم VPN","أعطّل التحديثات"],1,"الشبكة العامة غير موثوقة بطبيعتها."],["هل القفل بجوار الموقع يعني أنه آمن بالكامل؟",["نعم","لا، يعني اتصالاً مشفّراً فقط","نعم إن كان أخضر"],1,"مواقع التصيّد قد تستخدم HTTPS أيضاً."],["أول تغيير لراوتر جديد؟",["ترك كلمة المرور الافتراضية","تغيير كلمة مرور الإدارة والواي فاي","إيقاف التشفير"],1,"الكلمات الافتراضية معروفة للمهاجمين."]]},
+{t:"البرمجيات الخبيثة",L:[["الأنواع","فيروسات تنتشر، برامج تجسس تسرق بياناتك، وبرامج فدية تشفّر ملفاتك وتطلب مالاً."],["مصدر التطبيقات","ثبّت فقط من المتاجر الرسمية. النسخ المكسورة والمجانية هي طريق مفضل لنشر الأحمال الضارة."],["التحديثات","كل تحديث يسدّ ثغرات معروفة يستغلها المهاجمون. فعّل التحديث التلقائي."],["قاعدة 3-2-1","3 نسخ من بياناتك، على وسيطين مختلفين، ونسخة واحدة خارج المكان."]],
+ Q:[["أفضل حماية من أثر هجوم الفدية؟",["دفع المبلغ","نسخ احتياطية حديثة منفصلة","إعادة تشغيل الجهاز"],1,"النسخة السليمة تعيد لك ملفاتك دون مفاوضة."],["لعبة مدفوعة تُعرض مجاناً على موقع مجهول؟",["أحمّلها","أتجنبها، فقد تحمل برمجية خبيثة","أحمّلها وأطفئ مضاد الفيروسات"],1,"النسخ المقرصنة غالباً مفخخة."],["لماذا نحدّث الجهاز؟",["لتغيير الشكل فقط","لسد الثغرات الأمنية","لتسريع الإنترنت"],1,"الثغرات المعلنة تُستغل بسرعة."]]},
+{t:"الهندسة الاجتماعية",L:[["ما هي؟","خداع نفسي بدل الاختراق التقني: المهاجم يستغل ثقتك أو خوفك أو رغبتك في المساعدة."],["الأساليب","انتحال صفة مدير أو دعم فني، ادعاء حالة طارئة، تقديم عرض مغرٍ، أو ترك قرص مجهول ليُوصَل بجهازك."],["الخصوصية","ما تنشره (مكان العمل، تاريخ الميلاد، أسماء الأقارب) يُستخدم لتخمين كلمات المرور وكتابة رسائل مقنعة."],["كيف تتصرف","أبطئ. تحقق من الهوية عبر قناة ثانية. ولا تتردد في الرفض."]],
+ Q:[["شخص يدّعي أنه من الدعم الفني ويطلب كلمة مرورك. ماذا تفعل؟",["أعطيه لأنه يبدو محترفاً","أرفض، فالدعم الحقيقي لا يطلبها","أعطيه نصفها"],1,"لا جهة شرعية تطلب كلمة مرورك."],["فلاشة مجهولة وجدتها في موقف السيارات؟",["أوصلها بحاسوبي لأعرف صاحبها","لا أوصلها وأسلّمها للجهة المسؤولة","أوصلها بحاسوب قديم"],1,"قد تحمل برمجية تنفّذ نفسها."],["أي معلومة تنشرها تعرّضك أكثر؟",["اسم مدينتك","تاريخ ميلادك الكامل وأسماء أقاربك","لونك المفضل"],1,"تُستخدم لتخمين كلمات المرور والأسئلة السرية."]]}
+];
+let tab=0,shown={};
+function tabsDraw(){$("tabs").innerHTML=M.map((m,i)=>{const d=m.Q.every((q,j)=>got.has("m"+i+"q"+j));return `<button class="${i==tab?"on":""} ${d?"d":""}" onclick="show(${i})">${m.t}</button>`}).join("")}
+function show(i){tab=i;tabsDraw();const m=M[i];
+$("v").innerHTML=`<div class="box"><span class="step">1 · اقرأ</span><h2>${m.t}</h2>${m.L.map(l=>`<div class="info"><h3>${l[0]}</h3><p>${l[1]}</p></div>`).join("")}${shown[i]?"":`<button class="cta" onclick="go(${i})">فهمت، ابدأ التحدي ←</button>`}</div><div id="act"></div>`;
+if(shown[i])go(i)}
+function go(i){shown[i]=1;const m=M[i];const b=document.querySelector(".cta");if(b)b.remove();
+const w=m.W=="pw"?pw():m.W=="ph"?ph():m.W=="ac"?ac():"";
+$("act").innerHTML=w+`<div class="box"><span class="step">${m.W?"3":"2"} · اختبر نفسك</span>${m.Q.map((q,j)=>`<div class="qb"><b>${q[0]}</b>${q[1].map((t,k)=>`<button class="opt" onclick="pick(this,${k},${q[2]},'m${i}q${j}')">${t}</button>`).join("")}<div class="res" id="rm${i}q${j}">${q[3]}</div></div>`).join("")}</div>`;
+if(m.W=="pw")bindPw();$("act").scrollIntoView({behavior:"smooth",block:"start"})}
+function pick(b,i,a,k){if(i==a){b.classList.add("ok");const r=$("r"+k);r.className="res ok";r.style.display="block";add(k,10)}else b.classList.add("no")}
+function pw(){return `<div class="box"><span class="step">2 · جرّب</span><h2>اختبر قوة كلمة المرور</h2><p class="mut">جرّب كلمات تجريبية مثل <b dir="ltr">Sun!Tea-Maple-92-Road</b> أو <b dir="ltr">password</b>.</p><input type="text" id="pi" placeholder="اكتب كلمة تجريبية" autocomplete="off"><div class="meter"><i id="mi"></i></div><b id="ml" class="badge"></b><ul class="chk" id="cl"><li>12 حرفاً أو أكثر</li><li>حروف كبيرة وصغيرة</li><li>أرقام</li><li>رموز</li><li>ليست من الكلمات الشائعة</li></ul></div>`}
+function bindPw(){$("pi").oninput=e=>{const v=e.target.value,c=[v.length>=12,/[a-z]/.test(v)&&/[A-Z]/.test(v),/\d/.test(v),/[^\w\s]/.test(v),v.length>0&&!common.includes(v.toLowerCase())];[...$("cl").children].forEach((l,i)=>l.classList.toggle("ok",c[i]));const n=c.filter(Boolean).length,m=$("mi");m.style.width=(v?n*20:0)+"%";m.style.background=n<3?"var(--r)":n<5?"var(--y)":"var(--g)";$("ml").textContent=!v?"":n<3?"ضعيفة":n<5?"متوسطة":"قوية";if(n==5)add("pw",20)}}
+const P=[["تنبيه عاجل: حسابك البنكي سيُجمّد خلال ساعة! سجّل الدخول من: http://bank-verify-login.xyz",1,"استعجال + نطاق غريب. البنوك لا تطلب الدخول عبر روابط الرسائل."],["رمز التحقق الخاص بك 482913. لا تشاركه مع أحد. (وصلتك بعد أن طلبت تسجيل الدخول)",0,"سليمة لأنك أنت من طلبها. ولا تعطِ الرمز لأحد."],["مبروك! ربحت جوالاً جديداً. أدخل بطاقتك البنكية لدفع رسوم الشحن.",1,"جائزة لم تشترك بها + طلب بطاقة = تصيّد."],["رابط الدفع: https://paypa1.com/secure",1,"الرقم 1 بدل حرف l. نطاق مقلَّد."],["تذكير من الدعم: افتح البوابة من المفضلة عندك لتحديث سياستك (بدون رابط في الرسالة).",0,"لا رابط ولا استعجال، وتطلب فتح موقع تعرفه."]];
+function ph(){return `<div class="box"><span class="step">2 · جرّب</span><h2>هل هذه رسالة تصيّد؟</h2>${P.map((m,i)=>`<div class="msg"><q>${m[0]}</q><div class="btns"><button onclick="jd(${i},1)">تصيّد</button><button onclick="jd(${i},0)">سليمة</button></div><div class="res" id="p${i}"></div></div>`).join("")}</div>`}
+function jd(i,g){const r=$("p"+i),ok=g==P[i][1];r.style.display="block";r.className="res "+(ok?"ok":"no");r.textContent=(ok?"صحيح. ":"ليس تماماً. ")+P[i][2];if(ok)add("ph"+i,10)}
+const A=[["تفعيل التحقق بخطوتين","يحميك حتى لو سُرقت كلمة المرور."],["كلمة مرور فريدة لكل حساب","تسريب واحد لا يفتح بقية حساباتك."],["استخدام مدير كلمات مرور","يولّد ويحفظ كلمات معقدة."],["تحديث النظام والتطبيقات","يسدّ الثغرات المعروفة."],["مراجعة الأجهزة المتصلة","اخرج من أي جهاز لا تعرفه."],["حفظ رموز الاسترجاع","تنقذك لو فقدت جوالك."]];
+function ac(){return `<div class="box"><span class="step">2 · طبّق</span><h2>قائمة حماية حساباتك</h2><p class="mut">علّم ما طبّقته فعلاً. <b id="as" class="badge"></b></p>${A.map(a=>`<label class="c"><input type="checkbox" onchange="ck()"><span><b>${a[0]}</b><small>${a[1]}</small></span></label>`).join("")}</div>`}
+function ck(){const c=document.querySelectorAll("label.c input:checked").length;$("as").textContent=c+" من "+A.length;if(c==A.length)add("ac",30)}
+show(0);
+</script>
+</body>
+</html>
